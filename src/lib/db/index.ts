@@ -1,12 +1,15 @@
 import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import { drizzle, NeonHttpDatabase } from "drizzle-orm/neon-http";
 import * as schema from "./schema";
 
 // Check if DATABASE_URL is available
 const databaseUrl = process.env.DATABASE_URL;
 
+// Create the database instance type
+type Database = NeonHttpDatabase<typeof schema>;
+
 // Create a placeholder for the database instance
-let db: ReturnType<typeof drizzle<typeof schema>>;
+let db: Database;
 let sql: ReturnType<typeof neon> | null = null;
 
 if (databaseUrl) {
@@ -27,3 +30,5 @@ if (databaseUrl) {
 }
 
 export { db, sql };
+export type { Database };
+

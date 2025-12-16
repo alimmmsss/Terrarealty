@@ -3,7 +3,7 @@
 import { db } from "@/lib/db";
 import { properties, propertyImages, users, propertyAmenities, amenities } from "@/lib/db/schema";
 import { eq, and, gte, lte, ilike, or, desc, asc, sql, SQL } from "drizzle-orm";
-import type { PropertySearchParams, PaginatedResponse, PropertyWithImages } from "@/types";
+import type { PropertySearchParams, PaginatedResponse, PropertyWithImages, PropertyFull, Amenity } from "@/types";
 
 /**
  * Get properties with filtering, pagination, and sorting
@@ -230,7 +230,7 @@ export async function getFeaturedProperties(limit = 6): Promise<PropertyWithImag
 /**
  * Get a single property by slug
  */
-export async function getPropertyBySlug(slug: string) {
+export async function getPropertyBySlug(slug: string): Promise<PropertyFull | null> {
     try {
         const [property] = await db
             .select()
@@ -241,7 +241,13 @@ export async function getPropertyBySlug(slug: string) {
         if (!property) {
             // FALLBACK: Check mocks
             const mock = MOCK_PROPERTIES.find(p => p.slug === slug);
-            return mock || null;
+            if (!mock) return null;
+            // Return mock with required PropertyFull fields
+            return {
+                ...mock,
+                agent: null,
+                propertyAmenities: [],
+            };
         }
 
         // Get images
@@ -272,10 +278,14 @@ export async function getPropertyBySlug(slug: string) {
             propertyAmenities: propertyAmenitiesResult,
         };
     } catch {
-        // Fallback to mocks on error (silent)
         // Fallback to mocks on error
         const mock = MOCK_PROPERTIES.find(p => p.slug === slug);
-        return mock || null;
+        if (!mock) return null;
+        return {
+            ...mock,
+            agent: null,
+            propertyAmenities: [],
+        };
     }
 }
 

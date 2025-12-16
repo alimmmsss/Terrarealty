@@ -55,7 +55,6 @@ export const MOCK_PROPERTIES: PropertyWithImages[] = [
                 createdAt: new Date(),
             }
         ],
-        propertyAmenities: [],
     },
     {
         id: "2",
@@ -102,7 +101,6 @@ export const MOCK_PROPERTIES: PropertyWithImages[] = [
                 createdAt: new Date(),
             }
         ],
-        propertyAmenities: [],
     },
     {
         id: "3",
@@ -149,6 +147,5 @@ export const MOCK_PROPERTIES: PropertyWithImages[] = [
                 createdAt: new Date(),
             }
         ],
-        propertyAmenities: [],
     },
 ];

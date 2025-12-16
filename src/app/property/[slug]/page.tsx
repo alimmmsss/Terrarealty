@@ -75,7 +75,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
         (p) => p.id !== property.id
     );
 
-    const amenities = property.propertyAmenities.map((pa) => pa.amenity);
+    const amenities = (property.propertyAmenities || []).map((pa) => pa.amenity);
 
     return (
         <div className="min-h-screen pt-20 pb-16 bg-[#0D0D0D]">
